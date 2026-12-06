@@ -30,6 +30,36 @@ public class NumberSorter {
         //      pop from destStack and push back onto srcStack.
         //    - Push 'next' onto destStack.
         // 3. Print "Sorted: " followed by each number in destStack separated by spaces, then newline.
-        System.out.println("Sorted: ");
+        Stack<Integer> srcStack = new Stack<>();
+        Stack<Integer> destStack = new Stack<>();
+
+        if (numbers != null) {
+            for (int num : numbers) {
+                srcStack.push(num);
+            }
+        }
+
+        while (!srcStack.isEmpty()) {
+            int next = srcStack.pop();
+
+            while (!destStack.isEmpty() && isOutOfOrder(destStack.peek(), next, ascending)) {
+                srcStack.push(destStack.pop());
+            }
+
+            destStack.push(next);
+        }
+
+        StringBuilder output = new StringBuilder("Sorted: ");
+        for (int i = 0; i < destStack.size(); i++) {
+            if (i > 0) {
+                output.append(" ");
+            }
+            output.append(destStack.get(i));
+        }
+        System.out.println(output.toString());
+    }
+
+    private boolean isOutOfOrder(int top, int next, boolean ascending) {
+        return ascending ? top > next : top < next;
     }
 }
